@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "412447114785",
+    "project_id": "sisternaproyect",
+    "storage_bucket": "sisternaproyect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:412447114785:android:be8c0cce9f40564c1e0560",
+        "android_client_info": {
+          "package_name": "com.example.examensisterna"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvTDZo2h0FTyEuYt1VQwFfWMbt2NOWpu0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
