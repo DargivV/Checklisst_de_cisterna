@@ -23,56 +23,128 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
   final TextEditingController _placaTractorController = TextEditingController();
   final TextEditingController _placaCisternaController = TextEditingController();
 
-  // CATEGORÍA 1  Documentos
+  // 🔥 CATEGORÍA 1: Estándares Documentarios (Adecuado con las 16 opciones reales)
   final Map<String, bool> _documentos = {
-    'SOAT': false,
-    'Tarjeta de propiedad (Tracto/Cisterna)': false,
-    'Inspección técnica (Tracto/Cisterna)': false,
-    'Licencia de conducir A-IIC/A-IV': false,
-    'Plan de contingencia actualizado': false,
+    '1. Folder de documentos': false,
+    '2. Tabla de aforo': false,
+    '3. SOAT': false,
+    '4. Tarjeta de propiedad de Tracto / Cisterna': false,
+    '5. Inspección técnica de Tracto / Cisterna': false,
+    '6. Licencia de conducir A-IIC/A-IV': false,
+    '7. Plan de contingencia actualizado (Anual)': false,
+    '8. Cartilla de respuesta a emergencia / MSDS': false,
+    '9. Póliza de Seguros vigente y resp. civil': false,
+    '10. SCTR Pensión y Salud / Seguro Vida Ley': false,
+    '11. Examen Médico vigente': false,
+    '12. Certificado Cursos (LCI, PC, PA, MD, MP)': false,
+    '13. Certificado Extintores': false,
+    '14. Ficha de Registro (DGH)': false,
+    '15. Certificado de Hermeticidad': false,
+    '16. Certificado de Cubicación': false,
   };
 
-  // CATEGORÍA 2 Kit de Emergencia
+  // 🔥 CATEGORÍA 2: Kit de Emergencia (Adecuado con las 22 opciones reales)
   final Map<String, bool> _kitEmergencia = {
-    'Rombos NFPA y Códigos UN': false,
-    'Paños y salchichas absorbentes': false,
-    'Extintores PQS (2 de 13.6kg y 1 de 6kg)': false,
-    'Conos grandes con cinta reflectiva': false,
-    'Traje nivel C antiestático': false,
+    '1. Circulina ámbar (a)': false,
+    '2. EPP\'s en buen estado': false,
+    '3. Rombos NFPA, Pictóricos y Códigos UN': false,
+    '4. 50 Paños absorbentes': false,
+    '5. 02 Salchichas absorbentes': false,
+    '6. 05 Almohadillas absorbentes': false,
+    '7. 03 Extintores PQS (2 de 13.6 kg y 1 de 6 kg)': false,
+    '8. 01 Rollo de cinta perimétrica amarilla': false,
+    '9. 01 Rollo de cinta acero, parchados': false,
+    '10. 03 Conos grandes (70cm x 10cm) reflectivos': false,
+    '11. 01 Maletín, parchado tanques y tuberías': false,
+    '12. Traje nivel C antiestático (tyvek)': false,
+    '13. 01 Máscara protec. nasal, 02 filtros comb.': false,
+    '14. Paletas tránsito (Pare rojo / Siga verde)': false,
+    '15. Pala y pico antichispa (aluminio o bronce)': false,
+    '16. 10 bolsas plásticas o sacos para residuos': false,
+    '17. 02 Pares de guantes cuero neoprene': false,
+    '18. 01 Linterna Antiexplosión con pilas repuesto': false,
+    '19. 01 Kit de llaves auxilio mecánico': false,
+    '20. 02 Cables cocodrilo, terminal rojo y verde': false,
+    '21. 01 Cable Remolcador 1" grosor 5m largo': false,
+    '22. 01 Gata hidr., palancas, llave ruedas y manguera': false,
   };
 
-  // CATEGORÍA 3  Tecnicos
+  // 🔥 CATEGORÍA 3: Estándares Técnicos (Adecuado con las 30 opciones reales)
   final Map<String, bool> _estandaresTecnicos = {
-    'Luces (Altas, bajas, direccionales, freno)': false,
-    'Cinturón de seguridad de 3 puntos': false,
-    'Espejos convexos en buen estado': false,
-    'Cintas reflectivas y líneas de anclaje': false,
-    'Matachispa del tubo de escape': false,
-    'Válvulas de fondo neumáticas/manuales': false,
+    '1. Llantas (Cocada 3mm Costa / 4mm Sierra + Repuesto)': false,
+    '2. Todas las llantas posteriores son duales': false,
+    '3. Trabatuerca en todas las llantas': false,
+    '4. Medidor de presión para llantas operativo': false,
+    '5. Sin recauches o con recauches en llantas traseras': false,
+    '6. Luces: Altas y bajas / Direcc. y emergencia': false,
+    '7. Laterales / Luz de freno': false,
+    '8. Tercera Luz de Freno (parte sup. trasera)': false,
+    '9. Cinturón de Seguridad de 3 puntos retráctiles': false,
+    '10. Funcionamiento de Limpiaparabrisas y rociador': false,
+    '11. Espejos Convexos en buen estado': false,
+    '12. Cintas Reflectivas, barandas y líneas anclaje': false,
+    '13. Matachispa del tubo de escape en buen estado': false,
+    '14. Escalera hacia tapa manhole antideslizante': false,
+    '15. Tapas de los Manholes': false,
+    '16. Interruptor eléctrico Central operativo': false,
+    '17. Tapas de válvulas de descarga con cadena': false,
+    '18. Válvulas de Fondo (neumáticas y manuales)': false,
+    '19. Break de freno (Operativo)': false,
+    '20. GPS con señal verificar en plataforma': false,
+    '21. Alarma de retroceso / Bocina': false,
+    '22. 01 Manguera Descarga 4" x 6m / Empaquetaduras': false,
+    '23. 01 Manguera recup. gases 3" x 6m': false,
+    '24. Equipos de Comunicación (Celular/Radio)': false,
+    '25. 01 Reductor de 6 a 4" (cabeza chancho)': false,
+    '26. 01 Codo visor para descarga con empaquetadura': false,
+    '27. 02 Tacos gata hidr. y 02 tacos tipo cuña': false,
+    '28. Ropa impermeable para lluvia (c)': false,
+    '29. 01 Arnés 3 puntas, 02 líneas vida s/absorbedor': false,
+    '30. Letrero "Descarga de combustible" (>=40cm)': false,
   };
 
-  // CATEGORÍA 4 Botiquin
+  // 🔥 CATEGORÍA 4: Botiquín de Primeros Auxilios (Adecuado con las 19 opciones reales)
   final Map<String, bool> _botiquin = {
-    'Alcohol 70° (120ml)': false,
-    'Algodón 50 gr': false,
-    'Agua Oxigenada 120ml': false,
-    'Cloruro de Sodio 0.9% (1000ml)': false,
-    'Gasa esterilizada fraccionada': false,
+    '1. Frasco Alcohol 70% - 120ml': false,
+    '2. Paquete de Algodón 50 gr': false,
+    '3. Frasco de Agua Oxigenada 120ml': false,
+    '4. 5 Bajan lenguas individuales selladas': false,
+    '5. 1 Cloruro de Sodio 0.9% 1000ml': false,
+    '6. 1 Silverdiazina Crema / Sulfadiazina plata': false,
+    '7. 1 Yodopovidona 7.5% 120ml': false,
+    '8. 1 Esparadrapo 2.5 cm x 5 mts': false,
+    '9. 20 Bandas adhesivas (Curitas)': false,
+    '10. 1 Vendas Elásticas 4" x 5 yardas': false,
+    '11. 1 Vendas Elásticas 3" x 5 yardas': false,
+    '12. 1 Tijera Punta Roma mediana': false,
+    '13. 1 Termómetro': false,
+    '14. 2 Guantes quirúrgicos 7.5 (pares)': false,
+    '15. 3 Mascarillas descartables': false,
+    '16. 10 Gasa esterilizada fraccionada 10x10cm': false,
+    '17. 2 Apósito 10 x 10': false,
+    '18. 1 Cabestrillo Inmovilizador para brazo': false,
+    '19. 1 Jabón o solución antiséptica': false,
   };
 
-  // Lista dinamicaaa de string de obersaviones , pa queno te webes mi king
   final List<TextEditingController> _observacionesControllers = [TextEditingController()];
 
   @override
   void initState() {
     super.initState();
-    // Inicializamos el controlador para 4 pestañas (categorías)
     _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
   void dispose() {
     _tabController.dispose();
+    _conductorController.dispose();
+    _licenciaController.dispose();
+    _capacidadController.dispose();
+    _placaTractorController.dispose();
+    _placaCisternaController.dispose();
+    for (var c in _observacionesControllers) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -95,8 +167,7 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
         .where((text) => text.isNotEmpty)
         .toList();
 
-
-    Map<String, bool> todosLosChecks = { //unimoss las seciones
+    Map<String, bool> todosLosChecks = {
       ..._documentos,
       ..._kitEmergencia,
       ..._estandaresTecnicos,
@@ -109,7 +180,7 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       capacidadCisterna: _capacidadController.text.trim(),
       placaTractor: _placaTractorController.text.trim(),
       placaCisterna: _placaCisternaController.text.trim(),
-      checklistConduccion: todosLosChecks, // se envia todo unido
+      checklistConduccion: todosLosChecks,
       checklistCisterna: {},
       observaciones: listaObservaciones,
       fecha: DateTime.now(),
@@ -126,21 +197,19 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       }
     }
   }
+
   Future<void> _exportarAExcel() async {
-    // Loader de carga
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (context) => const Center(child: CircularProgressIndicator()),
     );
 
-    // Mapeamos las observaciones dinámicas de la pantalla
     List<String> listaObservaciones = _observacionesControllers
         .map((c) => c.text.trim())
         .where((text) => text.isNotEmpty)
         .toList();
 
-    // 2. LLAMAMOS AL SERVICIO EXTERNO pasando la data de los TextControllers
     bool exito = await ExcelService.exportarReporteCisterna(
       conductor: _conductorController.text.trim(),
       licencia: _licenciaController.text.trim(),
@@ -150,10 +219,8 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       observaciones: listaObservaciones,
     );
 
-    // Quitamos el indicador de carga
     if (mounted) Navigator.pop(context);
 
-    // Alertas de resultado
     if (exito) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -168,26 +235,22 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       }
     }
   }
+
   Future<void> _abrirHistorialYCargarDatos() async {
-    // 1. Viajamos a la pantalla del historial y esperamos a que el usuario seleccione algo
     final ReporteModel? reporteSeleccionado = await Navigator.push<ReporteModel>(
       context,
       MaterialPageRoute(builder: (context) => const HistorialScreen()),
     );
 
-    // 2. Si el usuario no seleccionó nada y solo regresó con la flecha, no hacemos nada
     if (reporteSeleccionado == null) return;
 
-    // 3. ¡SI SELECCIONÓ! Rellenamos los controladores y los mapas de checkboxes
     setState(() {
-      // Rellenar cabecera textfields
       _conductorController.text = reporteSeleccionado.conductor;
       _licenciaController.text = reporteSeleccionado.licencia;
       _capacidadController.text = reporteSeleccionado.capacidadCisterna;
       _placaTractorController.text = reporteSeleccionado.placaTractor;
       _placaCisternaController.text = reporteSeleccionado.placaCisterna;
 
-      // Rellenar observaciones de forma dinámica
       _observacionesControllers.clear();
       if (reporteSeleccionado.observaciones.isEmpty) {
         _observacionesControllers.add(TextEditingController());
@@ -197,7 +260,6 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
         }
       }
 
-      // REPLICAR LOS CHECKS: Recorremos los mapas actuales y extraemos lo que venía de Firebase
       Map<String, bool> checksRemotos = reporteSeleccionado.checklistConduccion;
 
       _documentos.forEach((key, _) {
@@ -222,7 +284,6 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -230,15 +291,13 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       appBar: AppBar(
         title: const Text('Checklist Camión Cisterna', style: TextStyle(color: Colors.white, fontSize: 18)),
         backgroundColor: Colors.blue.shade900,
-        //bton de hisotial
         actions: [
           IconButton(
             icon: const Icon(Icons.history, color: Colors.white),
             tooltip: 'Ver Historial',
-            onPressed: _abrirHistorialYCargarDatos, // Esta función la creamos ahorita abajo
+            onPressed: _abrirHistorialYCargarDatos,
           ),
         ],
-
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
@@ -255,38 +314,31 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
       ),
       body: Column(
         children: [
-          _buildHeaderInput(), // Tu cabecera azul fija
+          _buildHeaderInput(),
           Expanded(
             child: TabBarView(
               controller: _tabController,
               children: [
-                // 1 Documentos
                 PageCategoryWidget(
                   title: 'DOCUMENTOS Y ESTANDARES',
                   datasource: _documentos,
                   onCheckChanged: (key, val) => setState(() => _documentos[key] = val),
                 ),
-
-                // 2 Kit Emergencia
                 PageCategoryWidget(
                   title: 'KIT DE EMERGENCIA',
                   datasource: _kitEmergencia,
                   onCheckChanged: (key, val) => setState(() => _kitEmergencia[key] = val),
                 ),
-
-                // 3    Técnicos
                 PageCategoryWidget(
                   title: 'ESTANDARES TECNICOS',
                   datasource: _estandaresTecnicos,
                   onCheckChanged: (key, val) => setState(() => _estandaresTecnicos[key] = val),
                 ),
-
-                // 4 Pestaña Botiquín + observacion
                 PageCategoryWidget(
                   title: 'BOTIQUIN DE AUXILIOS',
                   datasource: _botiquin,
                   incluirObservaciones: true,
-                  observacionesList: _buildObservacionesList(), //  lista dinámica de textos
+                  observacionesList: [ _buildObservacionesList() ],
                   onCheckChanged: (key, val) => setState(() => _botiquin[key] = val),
                 ),
               ],
@@ -294,22 +346,17 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
           ),
         ],
       ),
-
-      floatingActionButton: Row( //agrupamos en un row
-        mainAxisAlignment: MainAxisAlignment.end,// ponemos al finalito
+      floatingActionButton: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          //  Exportar
           FloatingActionButton.extended(
-            heroTag: 'btnExportar',//tag nesesario pa denteifcar
+            heroTag: 'btnExportar',
             onPressed: _exportarAExcel,
             label: const Text('Exportar', style: TextStyle(color: Colors.white)),
             icon: const Icon(Icons.download, color: Colors.white),
             backgroundColor: Colors.green.shade900,
           ),
-
-          const SizedBox(width: 12), //esoaciado
-
-          // Guardar
+          const SizedBox(width: 12),
           FloatingActionButton.extended(
             heroTag: 'btnGuardar',
             onPressed: _procesarGuardado,
@@ -319,9 +366,9 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
           ),
         ],
       ),
-
     );
   }
+
   Widget _buildHeaderInput() {
     return Container(
       padding: const EdgeInsets.all(12),
@@ -366,13 +413,10 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
     );
   }
 
-
-
-  List<Widget> _buildObservacionesList() {
-    List<Widget> list = [];
-    for (int i = 0; i < _observacionesControllers.length; i++) {
-      list.add(
-        Padding(
+  Widget _buildObservacionesList() {
+    return Column(
+      children: List.generate(_observacionesControllers.length, (i) {
+        return Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Row(
             children: [
@@ -388,16 +432,28 @@ class _CheckListScreenState extends State<CheckListScreen> with SingleTickerProv
                   maxLines: 2,
                 ),
               ),
+              const SizedBox(width: 5),
+              // Botón dinámico: si es el último pone un "+", si es antiguo puede ser para remover
               IconButton(
-                icon: const Icon(Icons.add_circle, color: Colors.green),
-                onPressed: () => setState(() => _observacionesControllers.add(TextEditingController())),
+                icon: Icon(
+                  i == _observacionesControllers.length - 1 ? Icons.add_circle : Icons.remove_circle,
+                  color: i == _observacionesControllers.length - 1 ? Colors.green : Colors.red,
+                ),
+                onPressed: () {
+                  setState(() {
+                    if (i == _observacionesControllers.length - 1) {
+                      _observacionesControllers.add(TextEditingController());
+                    } else {
+                      _observacionesControllers[i].dispose();
+                      _observacionesControllers.removeAt(i);
+                    }
+                  });
+                },
               )
             ],
           ),
-        ),
-      );
-    }
-    return list;
+        );
+      }),
+    );
   }
 }
-
